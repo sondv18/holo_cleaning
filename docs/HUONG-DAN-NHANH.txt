@@ -1,0 +1,47 @@
+HOLO Cleaning - HƯỚNG DẪN NHANH (bản chạy trên máy Windows)
+==========================================================
+
+1. KHỞI ĐỘNG
+   - Bấm biểu tượng "HOLO Cleaning" trên màn hình. Cửa sổ ứng dụng tự mở.
+   - Biểu tượng nhỏ ở khay hệ thống (góc phải thanh tác vụ): bấm đúp để mở lại
+     cửa sổ; chuột phải để Sao lưu ngay / Mở thư mục dữ liệu / Thoát.
+   - Muốn dùng Chrome: chuột phải biểu tượng khay > Mở bằng trình duyệt (hoặc
+     Sao chép địa chỉ rồi dán vào trình duyệt). Chỉ mở được trên chính máy này;
+     điện thoại, máy tính bảng trong văn phòng cùng dùng thì bật truy cập qua
+     Wi-Fi (mạng LAN); nhân viên muốn mở lịch trên điện thoại khi ở ngoài thì
+     cài bản máy chủ (VPS), xem docs/04-cai-dat-vps.md.
+   - Lần đầu: tạo tài khoản chủ cơ sở.
+
+2. BẮT ĐẦU
+   - Cài đặt > Cơ sở: tên, địa chỉ, số điện thoại, phí khảo sát, hạn làm lại
+     miễn phí, phần trăm cọc gợi ý, phụ cấp mỗi lượt và ngoài giờ, thời gian
+     di chuyển giữa hai địa chỉ, thời lượng một lượt mặc định.
+   - Cài đặt > Bảng giá công: dịch vụ tính theo giờ, theo m² hoặc trọn gói
+     (đơn giá, số tối thiểu, hoa hồng).
+   - Cài đặt > Loại vệ sinh, khu vực: nhà ở, sau xây dựng, văn phòng, giặt
+     sofa... kèm checklist mặc định; quận, tuyến.
+   - Nhân viên: nhân viên vệ sinh (loại vệ sinh, khu vực, đơn giá giờ công),
+     tài khoản cho điều phối, thủ kho, quản lý.
+   - Kho: thêm hóa chất, dụng cụ, vật tư bán; nhập kho.
+   - Phiếu việc > Nhận yêu cầu: khi khách đặt lịch vệ sinh (hạng mục, m²,
+     số người cần, yêu cầu đặc biệt).
+   - Lịch điều phối: chọn phiếu chưa hẹn, bấm chỗ trống trên hàng nhân viên
+     để hẹn. Phần mềm chặn trùng lịch và báo thiếu người.
+   - Trong phiếu: cấp dụng cụ, hóa chất cho đội. Nhân viên mở Lịch của tôi,
+     check-in khi tới, tích checklist, chụp ảnh trước và sau, check-out.
+   - Mở phiếu Chờ nghiệm thu: thu hồi dụng cụ, nghiệm thu (khách chấm sao),
+     thu tiền, in biên bản. Khách chưa đạt thì bấm Làm lại.
+   - Khiếu nại: ghi và xử lý (làm lại miễn phí, hoàn tiền, bồi thường).
+   - Tiền nhân viên thu hộ: nhận tiền nhân viên nộp cuối ca.
+   - Vệ sinh định kỳ: lịch đến hạn, tạo phiếu cho kỳ.
+
+3. DỮ LIỆU & SAO LƯU
+   - Dữ liệu nằm ở %LOCALAPPDATA%\CleaningHoloAI\data (bản portable: thư mục
+     data cạnh CleaningHoloAI.exe).
+   - Tự sao lưu mỗi ngày và mỗi lần thoát, vào thư mục data\backups.
+   - Khi chuyển sang máy khác: chép nguyên thư mục data (gồm cả file secret.key).
+
+4. GỠ CÀI ĐẶT
+   - Bộ cài hỏi có xóa dữ liệu không. Chọn Không nếu sẽ cài lại.
+
+Mã nguồn và giấy phép: GPL-3.0-or-later, xem LICENSE.txt và README.
