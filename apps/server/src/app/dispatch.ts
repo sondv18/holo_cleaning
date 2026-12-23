@@ -314,7 +314,7 @@ export function editLabor(ctx: AppContext, actor: Actor, id: string, i: z.infer<
     assertOpen(ctx, t.day as string);
     const allowance = i.allowance ?? (t.allowance as number);
     ctx.db.run('UPDATE visit_staff SET minutes = ?, pay = ?, allowance = ? WHERE visit_id = ? AND staff_id = ?', i.minutes, laborPay(i.minutes, t.rate as number), allowance, id, i.staffId);
-    const what = [t.minutes !== i.minutes ? `giờ công ${t.minutes} → ${i.minutes} phút` : '', allowance !== t.allowance ? `phụ cấp ${t.allowance} → ${allowance} đ` : ''].filter(Boolean).join(', ') || 'giờ công';
+    const what = [t.minutes !== i.minutes ? `giờ công ${t.minutes} → ${i.minutes} phút` : '', allowance !== t.allowance ? `phụ cấp ${t.allowance.toLocaleString('vi-VN')} → ${allowance.toLocaleString('vi-VN')} đ` : ''].filter(Boolean).join(', ') || 'giờ công';
     event(ctx, actor, v.job_id, 'checkout', null, null, `Sửa ${what}: ${i.reason}`, { visitId: id, staffId: i.staffId, before: t.minutes, after: i.minutes, allowanceBefore: t.allowance, allowance });
     ctx.audit(actor, 'visit.labor', 'visit', id, { staffId: i.staffId, before: t.minutes, after: i.minutes, allowanceBefore: t.allowance, allowance, reason: i.reason });
   });
@@ -430,7 +430,7 @@ export function remit(ctx: AppContext, actor: Actor, i: z.infer<typeof RemitInpu
   ctx.db.tx(() => {
     const held = ctx.db.get<Row>('SELECT COALESCE(SUM(amount), 0) AS s FROM job_payments WHERE collector_staff_id = ? AND remit_id IS NULL', i.staffId)!.s as number;
     if (!held) throw badRequest('Nhân viên này không giữ tiền thu hộ');
-    if (held !== i.amount) throw conflict('STALE', `Nhân viên đang giữ ${held} đ, tải lại để xem`);
+    if (held !== i.amount) throw conflict('STALE', `Nhân viên đang giữ ${held.toLocaleString('vi-VN')} đ, tải lại để xem`);
     const id = uuidv7();
     ctx.db.run('INSERT INTO cod_remits(id, staff_id, amount, day, note, client_key, created_by, created_at) VALUES (?,?,?,?,?,?,?,?)', id, i.staffId, held, shopDay(ctx), i.note, i.clientKey, actor.userId, ctx.now());
     ctx.db.run('UPDATE job_payments SET remit_id = ? WHERE collector_staff_id = ? AND remit_id IS NULL', id, i.staffId);

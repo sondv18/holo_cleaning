@@ -467,6 +467,7 @@ export const EN: Record<string, string> = {
   'Ngày nhận': 'Received',
   'Dự kiến chi phí': 'Estimated cost',
   'Đã đặt cọc': 'Deposit paid',
+  'Tổng đã trả': 'Total paid',
   'Khách ký': 'Customer signature',
   'Tổng báo giá': 'Quote total',
   'Tổng cộng': 'Total',

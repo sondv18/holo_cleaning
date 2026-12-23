@@ -1,13 +1,13 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
 ; Bộ cài HOLO Cleaning - cài theo người dùng (không cần quyền Administrator)
-; Build: makensis /DVERSION=0.1.2 /DSRCDIR=..\release\CleaningHoloAI /DOUTFILE=..\release\CleaningHoloAI-0.1.2-Setup.exe CleaningHoloAI.nsi
+; Build: makensis /DVERSION=0.1.3 /DSRCDIR=..\release\CleaningHoloAI /DOUTFILE=..\release\CleaningHoloAI-0.1.3-Setup.exe CleaningHoloAI.nsi
 Unicode true
 ManifestDPIAware true
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
 
 !ifndef VERSION
-  !define VERSION "0.1.2"
+  !define VERSION "0.1.3"
 !endif
 !ifndef SRCDIR
   !define SRCDIR "..\release\CleaningHoloAI"
