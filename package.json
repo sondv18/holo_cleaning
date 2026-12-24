@@ -1,6 +1,6 @@
 {
   "name": "holo-cleaning",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": true,
   "type": "module",
   "description": "HOLO Cleaning - quản lý dịch vụ vệ sinh: nhận yêu cầu, báo giá theo giờ, m² hoặc gói, cọc, phân đội chống trùng lịch, cấp và thu hồi dụng cụ, hóa chất, check-in/out, checklist, ảnh trước/sau, nghiệm thu, làm lại, khiếu nại, giờ công và phụ cấp, khách định kỳ, thu chi; chạy trên máy hoặc trên VPS",
