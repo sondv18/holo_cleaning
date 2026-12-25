@@ -51,6 +51,12 @@ export function report(ctx: AppContext, actor: Actor, from: string, to: string):
   const received = one('SELECT COUNT(*) AS n FROM jobs WHERE day >= ? AND day <= ?', from, to).n as number;
   const cancelled = one("SELECT COUNT(*) AS n FROM jobs WHERE status = 'cancelled' AND cancelled_at IS NOT NULL AND day >= ? AND day <= ?", from, to).n as number;
   const refunds = one("SELECT COALESCE(SUM(amount),0) AS s FROM job_payments WHERE kind = 'refund' AND day >= ? AND day <= ?", from, to).s as number;
+  // Chỉ hoàn tiền lập SAU khi nghiệm thu mới giảm lãi: tiền thừa và cọc trả lại khi hủy (không có client_key) chưa từng là doanh thu
+  const lateRefunds = one(
+    "SELECT COALESCE(SUM(p.amount),0) AS s FROM job_payments p JOIN jobs j ON j.id = p.job_id WHERE p.kind = 'refund' AND p.client_key IS NOT NULL AND j.status = 'done' AND p.created_at >= j.done_at AND p.day >= ? AND p.day <= ?",
+    from,
+    to,
+  ).s as number;
   const byMethod = Object.fromEntries(PAY_METHODS.map((m) => [m, 0])) as Record<PayMethod, number>;
   for (const r of q("SELECT method, SUM(CASE WHEN kind = 'refund' THEN -amount ELSE amount END) AS s FROM job_payments WHERE day >= ? AND day <= ? GROUP BY method", from, to))
     byMethod[r.method as PayMethod] = r.s;
@@ -179,7 +185,7 @@ export function report(ctx: AppContext, actor: Actor, from: string, to: string):
   const codHeld = one('SELECT COALESCE(SUM(amount), 0) AS s FROM job_payments WHERE collector_staff_id IS NOT NULL AND remit_id IS NULL').s as number;
   const laborCost = pay.total.hourlyPay;
   const allowanceCost = pay.total.allowance;
-  const grossProfit = tot.revenue - lines.cost - suppliesCost - refunds;
+  const grossProfit = tot.revenue - lines.cost - suppliesCost - lateRefunds;
   // Lãi từng phiếu: giờ công tính theo mọi lượt của phiếu (kể cả lượt trước kỳ)
   const jobProfit = q(
     `SELECT j.id, j.code, c.name AS c_name, j.device, j.due,
